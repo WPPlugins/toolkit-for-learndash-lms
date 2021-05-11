@@ -1,0 +1,56 @@
+=== Toolkit for Learndash LMS ===
+Contributors: fahadmahmood
+Tags: Toolkit for Learndash LMS
+License: GPL2
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Requires at least: 3.5
+Tested up to: 5.7
+Stable tag: 1.0.0
+An essential toolkit for Learndash LMS plugin with multitier content management options.
+
+== Description ==
+
+* Author: [Fahad Mahmood](https://www.androidbubbles.com/contact)
+
+* Project URI: <http://androidbubble.com/blog/wordpress/plugins/toolkit-for-learndash>
+
+* Demo URI: <https://arcadigital.co/passport/book/level-a1-a/lesson/lesson-1c-where-are-you-from/topic/passport-to-practice-2/exercise/passport-to-practice-2>
+
+* Demo URI: <http://demo.androidbubble.com/toolkit-for-learndash>
+
+* License: GPL 3. See License below for copyright jots and titles.
+
+Toolkit for Learndash LMS is addon for Learndash LMS plugin. You can manage apply different themes to your quiz, questions and lessons. Nicely managed layouts with all possible options to deal with routine needs.
+
+
+= Uninstalling Toolkit for Learndash LMS =
+
+This plugin is just an addon for Learndash, so you will not lose anything by uninstalling it. Only themes, styling and/or some filter hooks will stop working which has no effects on actual plugin functionality.
+
+== Installation ==
+
+From the WordPress plugin menu click on Add New and search for Toolkit for Learndash LMS
+
+Instead of searching for a plugin you can directly upload the plugin zip file by clicking on Upload:
+
+Use the browse button to select the plugin zip file that was downloaded, then click on Install Now. The plugin will be uploaded to your blog and installed. It can then be activated.
+
+"Toolkit for Learndash LMS" is available in left admin menu under settings. 
+
+== Screenshots ==
+1. Settings Page 
+2. Course / Theme Implementation
+3. Lesson / Quiz / Theme Implementation
+4. Course Content / Theme Implementation
+
+
+== Changelog ==
+= 1.0 =
+* Initial Release of Toolkit for Learndash LMS
+
+== Upgrade Notice ==
+= 1.0 =
+Initial Release of Toolkit for Learndash LMS
+
+== License ==
+This WordPress Plugin is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 2 of the License, or any later version. This free software is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details. You should have received a copy of the GNU General Public License along with this software. If not, see http://www.gnu.org/licenses/gpl-2.0.html.
