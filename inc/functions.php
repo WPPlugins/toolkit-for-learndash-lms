@@ -252,23 +252,24 @@
 		}
 	}
 	
-
-	function tkflld_plugin_links($links) { 
-		global $tkflld_premium_link, $tkflld_pro;
-		
-		$settings_link = '<a href="admin.php?page=tkflld">'.__('Settings', 'toolkit-for-learndash').'</a>';
-		
-		if($tkflld_pro){
-			array_unshift($links, $settings_link); 
-		}else{
-			 
-			$tkflld_premium_link = '<a href="'.$tkflld_premium_link.'" title="'.__('Go Premium', 'toolkit-for-learndash').'" target="_blank">'.__('Go Premium', 'toolkit-for-learndash').'</a>'; 
-			array_unshift($links, $settings_link, $tkflld_premium_link); 
-		
+	if(!function_exists('tkflld_plugin_links')){
+		function tkflld_plugin_links($links) { 
+			global $tkflld_premium_link, $tkflld_pro;
+			
+			$settings_link = '<a href="admin.php?page=tkflld">'.__('Settings', 'toolkit-for-learndash').'</a>';
+			
+			if($tkflld_pro){
+				array_unshift($links, $settings_link); 
+			}else{
+				 
+				$tkflld_premium_link = '<a href="'.$tkflld_premium_link.'" title="'.__('Go Premium', 'toolkit-for-learndash').'" target="_blank">'.__('Go Premium', 'toolkit-for-learndash').'</a>'; 
+				array_unshift($links, $settings_link, $tkflld_premium_link); 
+			
+			}
+			
+			
+			return $links; 
 		}
-		
-		
-		return $links; 
 	}
 	add_action('wp_head', function(){
 		
