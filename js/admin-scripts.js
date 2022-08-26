@@ -10,9 +10,7 @@ jQuery(document).ready(function($){
 	});
 	
 	$('input[name^="tkflld_options"], select[name^="tkflld_options"]').on('change', function(){
-		//console.log($(this));
-		//console.log($(this).parents().eq(1));
-		$(this).parents().eq(1).find('ul').toggleClass('d-none');
+		
 		
 		var tkflld_option_ajax = $('input[name^="tkflld_options"][value="ajax"]');
 		var tkflld_option_ajax_url = $('input[name^="tkflld_options"][value="ajax_url"]');
@@ -95,7 +93,8 @@ jQuery(document).ready(function($){
 			tkflld_options : tkflld_options_post,
 
 		}
-
+		$.blockUI({message:''});
+		
 		$.post(ajaxurl, data, function(code, response){
 
 			//console.log(response);
@@ -108,7 +107,11 @@ jQuery(document).ready(function($){
 				}, 10000);
 
 			}
-
+			
+			setTimeout(function(){
+				$.unblockUI();
+			}, 3000);
+			document.location.reload();
 
 
 		});

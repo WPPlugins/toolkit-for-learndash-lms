@@ -22,7 +22,7 @@
 				}
 	
 				if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
-					$new_input = esc_url($new_input);
+					$new_input = sanitize_url($new_input);
 				}
 	
 			}
@@ -50,6 +50,9 @@
 	
 			wp_enqueue_script('tkflld_admin_scripts', plugin_dir_url(dirname(__FILE__)) . 'js/admin-scripts.js?t='.time(), array('jquery'));
 			
+			wp_enqueue_script('jquery-blockUI', plugin_dir_url(dirname(__FILE__)) . 'js/jquery.blockUI.js', array('jquery'));
+			
+			
 			
 			
 			wp_localize_script(
@@ -58,6 +61,7 @@
 				array(
 					'ajax_url' => admin_url('admin-ajax.php'),
 					'url' => admin_url('admin.php?page=tkflld'),
+					'options' => $tkflld_options,
 					'tkflld_delete_msg' => __('Do you want to delete this directory and data as well?', 'toolkit-for-learndash'),
 					'target_dir_msg' => __('Select a target directory.', 'toolkit-for-learndash'),
 					'move_error' => __('Sorry! File could not move, please try again.', 'toolkit-for-learndash'),
@@ -86,7 +90,8 @@
 	{
 		global $post, $tkflld_pro, $tkflld_url, $tkflld_options;
 		
-		$tkflld_relevant_page = false;
+		$cic = array_key_exists('cic', $tkflld_options);
+		$tkflld_relevant_page = (is_object($post) && in_array($post->post_type, array('sfwd-quiz')));
 		$localize_handler = 'tkflld_front_scripts';
 		//pree($post->post_content);
 		//pree(stripos($post->post_content, '[tkflld]'));
@@ -108,6 +113,8 @@
 				wp_enqueue_script('tkflld_boostrap', plugin_dir_url(dirname(__FILE__)) . 'js/bootstrap.min.js');
 				wp_enqueue_style('tkflld-boostrap', plugins_url('css/bootstrap.min.css', dirname(__FILE__)));
 			}
+			
+			wp_enqueue_script('tkflld_front_scripts', plugin_dir_url(dirname(__FILE__)) . 'js/front-scripts.js?t='.time(), array('jquery'));
 	
 			$is_ajax_url = false;
 			$is_ajax = false;
@@ -125,12 +132,15 @@
 				
 					'tkflld_pro' => $tkflld_pro,
 					'details_view_sorting' => $details_view_sorting,
+					'tkflld_relevant_page' => $tkflld_relevant_page,
 					'ajax_url' => admin_url('admin-ajax.php'),
 					'this_url' => get_permalink(),
                     'del_confirm' => __('Do you want to delete this file?', 'toolkit-for-learndash'),
                     'select_file_alert' => __('Please select a file to delete.', 'toolkit-for-learndash'),
                     'not_belong_string' => __('Sorry, you can not delete this file.', 'toolkit-for-learndash'),
                     'is_ajax' => $is_ajax,
+					'ld_lms_cic' => $cic,
+					'ld_lms' => (function_exists('tkflld_get_question_answers')?tkflld_get_question_answers():array()),
 					'is_ajax_url' => $is_ajax_url,
 					'del_from_front' => array_key_exists('del_from_front', $tkflld_options),
 					'nonce' => wp_create_nonce('tkflld_update_options_nonce'),

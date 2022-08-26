@@ -11,15 +11,12 @@
 <div class="wrap tkflld-wrapper">
 
 <?php
-    global $tkflld_url, $wp_docs_tabs, $tkflld_sfwd_lms, $tkflld_pro;
+    global $tkflld_url, $wp_docs_tabs, $tkflld_sfwd_lms, $tkflld_pro, $tkflld_options;
 	
 
 
-    $tkflld_options = get_option('tkflld_options', array());
-
-//    pree($tkflld_options);exit;
 	$ci = array_key_exists('ci', $tkflld_options);
-
+	$cic = array_key_exists('cic', $tkflld_options);
 	
 
 
@@ -202,20 +199,45 @@
 
         
     <li class="premium-features"></li>
+    <li>
+        <label for="tkflld_options_ci_correct">
+            <input <?php echo $ci_status = checked($cic, true, false); ?> type="checkbox" name="tkflld_options[cic]" value="cic" id="tkflld_options_ci_correct"  />
+            <?php echo __('Maintain upper or lower case as entered in editor when a user clicks on View Questions Button', 'toolkit-for-learndash'); ?> <br /><br />                
+        </label>
+        
+		<?php if($cic): ?>
+        <img src="<?php echo $tkflld_url; ?>img/cic-example.png?<?php echo time(); ?>" />
+        <?php else: ?>
+        <img src="<?php echo $tkflld_url; ?>img/cic-example-1.png?<?php echo time(); ?>" />
+        <?php endif; ?>
+
+		<br /><br />
+    </li>   
 
        
     <li>
         <label for="tkflld_options_ci">
             <input <?php echo $ci_status = checked($ci, true, false); ?> type="checkbox" name="tkflld_options[ci]" value="ci" id="tkflld_options_ci"  />
-            <?php echo __('Maintain case sensitivity for Answer Type: Fill in the blank (cloze_answer)', 'toolkit-for-learndash'); ?> <br /><br />
+            <?php echo __('Force case sensitivity when a user answers Fill in the blank (cloze_answer)', 'toolkit-for-learndash'); ?> <br /><br />
+            
+            
+            <?php if($ci): ?>
+			<img src="<?php echo $tkflld_url; ?>img/ci-example.png?<?php echo time(); ?>" />
+            <img src="<?php echo $tkflld_url; ?>img/ci-example-2.png?<?php echo time(); ?>" />
+            <?php else: ?>
+            <img src="<?php echo $tkflld_url; ?>img/ci-example-1.png?<?php echo time(); ?>" />            
+            <?php endif; ?>
+            
+            <br /><br />
+            
+            <div class="examples">
 			<strong><?php echo __('Examples', 'toolkit-for-learndash'); ?>:</strong>
-
             <ul>
             	<li> <?php echo __('Is everything OK?', 'toolkit-for-learndash'); ?> <span style="color:#FF0"><?php echo $ci_status?'!=':'=='; ?></span> <?php echo __('is everything ok?', 'toolkit-for-learndash'); ?> <i <?php echo $ci_status?'class="fas fa-times-circle" style="color:#F00"':' class="fas fa-check-circle" style="color:#0C0"'; ?>></i></li>
                 <li>AND</li>
                 <li><?php echo __('Is everything OK?', 'toolkit-for-learndash'); ?>  <span style="color:#FF0">==</span> <?php echo __('Is everything OK?', 'toolkit-for-learndash'); ?> <i class="fas fa-check-circle" style="color:#0C0"></i></li>
 			</ul>
-                
+            </div>    
         </label>
 
     </li>   
