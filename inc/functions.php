@@ -262,7 +262,7 @@
 				array_unshift($links, $settings_link); 
 			}else{
 				 
-				$tkflld_premium_link = '<a href="'.$tkflld_premium_link.'" title="'.__('Go Premium', 'toolkit-for-learndash').'" target="_blank">'.__('Go Premium', 'toolkit-for-learndash').'</a>'; 
+				$tkflld_premium_link = '<a href="'.esc_url($tkflld_premium_link).'" title="'.__('Go Premium', 'toolkit-for-learndash').'" target="_blank">'.__('Go Premium', 'toolkit-for-learndash').'</a>'; 
 				array_unshift($links, $settings_link, $tkflld_premium_link); 
 			
 			}

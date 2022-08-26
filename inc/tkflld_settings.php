@@ -43,7 +43,7 @@
         <div class="col-4 text-center">
             
 			<?php if(!$tkflld_pro): ?>
-            <a class="btn btn-warning w-50 btn-sm mx-auto" href="<?php echo $tkflld_premium_link; ?>" target="_blank" title="<?php echo __('Click here for Premium Version', 'toolkit-for-learndash'); ?>"><?php echo __('Go Premium', 'toolkit-for-learndash'); ?></a>
+            <a class="btn btn-warning w-50 btn-sm mx-auto" href="<?php echo esc_url($tkflld_premium_link); ?>" target="_blank" title="<?php echo __('Click here for Premium Version', 'toolkit-for-learndash'); ?>"><?php echo __('Go Premium', 'toolkit-for-learndash'); ?></a>
             <?php endif; ?>
             
 		</div>
