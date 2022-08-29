@@ -5,7 +5,7 @@ License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 3.5
 Tested up to: 6.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 Requires PHP: 7.0
 An essential toolkit for Learndash LMS plugin with multitier content management options.
 
@@ -44,8 +44,12 @@ Use the browse button to select the plugin zip file that was downloaded, then cl
 3. Lesson / Quiz / Theme Implementation
 4. Course Content / Theme Implementation
 5. Maintain upper or lower case as entered in editor when a user clicks on View Questions Button
+6. LearnDash LMS Tips & Tricks - Facebook Community
+7. Maintain upper or lower case as entered in editor for multiple answer strings.
 
 == Changelog ==
+= 1.0.4 =
+* New: Maintain upper or lower case as entered in editor for multiple answer strings. [Thanks to Stephen Kanfer][29/08/2022]
 = 1.0.3 =
 * New: Maintain upper or lower case as entered in editor when a user clicks on View Questions Button. [Thanks to Stephen Kanfer][26/08/2022]
 = 1.0.2 =
@@ -56,6 +60,8 @@ Use the browse button to select the plugin zip file that was downloaded, then cl
 * Initial Release of Toolkit for Learndash LMS
 
 == Upgrade Notice ==
+= 1.0.4 =
+New: Maintain upper or lower case as entered in editor for multiple answer strings.
 = 1.0.3 =
 New: Maintain upper or lower case as entered in editor when a user clicks on View Questions Button.
 = 1.0.2 =
