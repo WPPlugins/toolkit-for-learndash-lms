@@ -1,4 +1,16 @@
 /* CSS Document */
+	a{
+		cursor:pointer;
+	}
+	div.tkflld_settings_div {
+	}
+	
+	.tkflld_settings_div .nav-tab-wrapper{
+	}
+	.tkflld_settings_div .nav-tab-wrapper a{
+		cursor:pointer;
+	}	
+	
 	li.current a[href="admin.php?page=tkflld"],
 	li.current:hover a[href="admin.php?page=tkflld"]{
 		color: rgba(255,193,7,1) !important;		

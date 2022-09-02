@@ -149,6 +149,19 @@ jQuery(document).ready(function($){
 
 	});
 
+	$('body').on('click', '.tkflld_settings .nav-tab-wrapper a.nav-tab', function(){
+			
+		var tab_data = $(this).data('tab');
+		if($('.nav-tab-content.tab-'+tab_data).length>0){
+			$('.nav-tab-content').hide();
+			$(this).siblings().removeClass('nav-tab-active');
+			$(this).addClass('nav-tab-active');
+
+			$('.nav-tab-content.tab-'+tab_data).removeClass('hides').show();
+			
+			
+		}
+	});
 
 
 	

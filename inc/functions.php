@@ -471,3 +471,22 @@
 	}
 	
 	add_filter('learndash_quiz_content', 'tkflld_learndash_quiz_content', 11, 2);
+	
+	function tkflld_get_quiz_statistic(){
+		
+		if(!class_exists('LDLMS_DB')){ return; }
+
+		global $wpdb;
+
+		$quiz_statistic_query = "SELECT qs.*, qr.* FROM ".LDLMS_DB::get_table_name( 'quiz_statistic' )." qs RIGHT JOIN ".LDLMS_DB::get_table_name( 'quiz_statistic_ref' )." qr ON qr.statistic_ref_id=qs.statistic_ref_id ORDER BY qs.statistic_ref_id DESC LIMIT 10";
+		
+		$quiz_statistic_results = $wpdb->get_results($quiz_statistic_query);
+		
+		if(!empty($quiz_statistic_results)){
+			foreach($quiz_statistic_results as $quiz_statistic_result){
+				pree($quiz_statistic_result);
+			}
+		}
+		
+	}
+	
