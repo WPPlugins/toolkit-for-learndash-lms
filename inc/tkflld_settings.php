@@ -251,7 +251,7 @@
 
 
 
-<a class="btn btn-secondary btn-sm mx-auto w-25" href="http://demo.wethebrains.com/quizzes/quize-2-2" target="_blank" title="<?php echo __('Click here for demo', 'toolkit-for-learndash'); ?>"><?php echo __('Click here for demo', 'toolkit-for-learndash'); ?></a>
+<a class="btn btn-secondary btn-sm mx-auto w-25 d-none" href="http://demo.wethebrains.com/quizzes/quize-2-2" target="_blank" title="<?php echo __('Click here for demo', 'toolkit-for-learndash'); ?>"><?php echo __('Click here for demo', 'toolkit-for-learndash'); ?></a>
 
 
 <?php if(date('Y')>2021 && date('d')%3==0): ?>

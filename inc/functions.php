@@ -101,7 +101,7 @@
 
 
 	
-		if($tkflld_relevant_page){
+		if($tkflld_relevant_page || true){
 			
 			$is_bootstrap = array_key_exists('bootstrap', $tkflld_options);
 			$is_file_upload = array_key_exists('file_upload', $tkflld_options);
@@ -453,3 +453,21 @@
 
 		}
 	}
+	
+	function tkflld_learndash_quiz_content($quiz_content='', $quiz_post=array()){
+		
+		global $post;
+		
+		if(
+				is_object($quiz_post) && in_array($quiz_post->post_type, array('sfwd-quiz')) 
+			&& 
+				!(is_object($post) && in_array($post->post_type, array('sfwd-quiz')))
+		){
+			$quiz_content .= '<script> var tkflld_ld_lms = {};  tkflld_ld_lms['.$quiz_post->ID.'] = '.(function_exists('tkflld_get_question_answers')?tkflld_get_question_answers($quiz_post, 'json'):array()).';</script>'; 
+		}
+		
+		return $quiz_content;
+		
+	}
+	
+	add_filter('learndash_quiz_content', 'tkflld_learndash_quiz_content', 11, 2);
