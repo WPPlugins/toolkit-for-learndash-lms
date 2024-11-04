@@ -4,7 +4,7 @@ Plugin Name: Toolkit for Learndash LMS
 Plugin URI: http://androidbubble.com/blog/wordpress/plugins/toolkit-for-learndash
 Description: An essential toolkit for Learndash LMS plugin with multitier content management options.
 Author: Fahad Mahmood
-Version: 1.0.9
+Version: 1.1.0
 Text Domain: toolkit-for-learndash
 Domain Path: /languages
 Author URI: https://profiles.wordpress.org/fahadmahmood/
