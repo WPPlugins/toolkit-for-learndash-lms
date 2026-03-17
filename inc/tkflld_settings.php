@@ -28,6 +28,11 @@
 ?>	
     <div class="row tkflld_settings">
         <div class="col-12"><?php echo __('Toolkit', 'toolkit-for-learndash').($tkflld_pro?' '.__('Pro', 'toolkit-for-learndash'):''); ?> <?php echo ($tkflld_sfwd_lms?'<i class="fas fa-link" style="color:#0C0"></i>':'<i class="fas fa-unlink" style="color:#F00"></i>'); ?>
+<?php if ( ! $tkflld_sfwd_lms ) : ?>
+    <a class="btn btn-sm btn-info" style="margin-left:10px;" href="https://www.learndash.com/" target="_blank">
+        <?php echo esc_html__( 'Get LearnDash LMS', 'toolkit-for-learndash' ); ?>
+    </a>
+<?php endif; ?>
             
        <a class="btn btn-sm btn-danger tkflld-reset" style="width: 76px !important;margin: 0 !important;padding: 0 !important; float:right;" title="<?php _e('Click here to reset everything', 'toolkit-for-learndash'); ?>" href="<?php echo admin_url('admin.php?page=tkflld&clear&tkflld_wpnonce='.esc_attr($tkflld_nonce)); ?>">
             <i class="fa fa-times-circle"></i>&nbsp;&nbsp;<?php _e('Reset', 'toolkit-for-learndash'); ?>
@@ -86,21 +91,21 @@
             <li>
                 <label for="tkflld_options_post_title">
                     <input <?php checked(array_key_exists('post_title', $tkflld_options)); ?> type="checkbox" name="tkflld_options[post_title]" value="post_title" id="tkflld_options_post_title"  />
-                    <?php echo __('Hide Post Title', 'wp-docs'); ?> <i class="fas fa-hand-pointer"></i>
+                    <?php echo __('Hide Post Title', 'toolkit-for-learndash'); ?> <i class="fas fa-hand-pointer"></i>
                 </label>
         
             </li> 
             <li>
                 <label for="tkflld_options_postmeta">
                     <input <?php checked(array_key_exists('postmeta', $tkflld_options)); ?> type="checkbox" name="tkflld_options[postmeta]" value="postmeta" id="tkflld_options_postmeta"  />
-                    <?php echo __('Hide Post meta/Author meta', 'wp-docs'); ?>
+                    <?php echo __('Hide Post meta/Author meta', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>        
             <li>
                 <label for="tkflld_options_breadcrumbs">
                     <input <?php checked(array_key_exists('breadcrumbs', $tkflld_options)); ?> type="checkbox" name="tkflld_options[breadcrumbs]" value="breadcrumbs" id="tkflld_options_breadcrumbs"  />
-                    <?php echo __('Hide Breadcrumbs', 'wp-docs'); ?>
+                    <?php echo __('Hide Breadcrumbs', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>
@@ -108,7 +113,7 @@
              <li>
                 <label for="tkflld_options_pointer">
                     <input <?php checked(array_key_exists('pointer', $tkflld_options)); ?> type="checkbox" name="tkflld_options[pointer]" value="pointer" id="tkflld_options_pointer"  />
-                    <?php echo __('Cursor Pointer for Question List Item', 'wp-docs'); ?>
+                    <?php echo __('Cursor Pointer for Question List Item', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>   
@@ -116,14 +121,14 @@
              <li>
                 <label for="tkflld_options_back">
                     <input <?php checked(array_key_exists('back', $tkflld_options)); ?> type="checkbox" name="tkflld_options[back]" value="back" id="tkflld_options_back"  />
-                    <?php echo __('Hide Back Button', 'wp-docs'); ?>
+                    <?php echo __('Hide Back Button', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>    
              <li>
                 <label for="tkflld_options_next">
                     <input <?php checked(array_key_exists('next', $tkflld_options)); ?> type="checkbox" name="tkflld_options[next]" value="next" id="tkflld_options_next"  />
-                    <?php echo __('Hide Next/Finish Button', 'wp-docs'); ?>
+                    <?php echo __('Hide Next/Finish Button', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>                        
@@ -131,7 +136,7 @@
              <li>
                 <label for="tkflld_options_start">
                     <input <?php checked(array_key_exists('start', $tkflld_options)); ?> type="checkbox" name="tkflld_options[start]" value="start" id="tkflld_options_start"  />
-                    <?php echo __('Hide Start Button', 'wp-docs'); ?>
+                    <?php echo __('Hide Start Button', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>                        
@@ -140,7 +145,7 @@
              <li>
                 <label for="tkflld_options_restart">
                     <input <?php checked(array_key_exists('restart', $tkflld_options)); ?> type="checkbox" name="tkflld_options[restart]" value="restart" id="tkflld_options_restart"  />
-                    <?php echo __('Hide Restart Quiz Button', 'wp-docs'); ?>
+                    <?php echo __('Hide Restart Quiz Button', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>                        
@@ -148,7 +153,7 @@
              <li>
                 <label for="tkflld_options_view">
                     <input <?php checked(array_key_exists('view', $tkflld_options)); ?> type="checkbox" name="tkflld_options[view]" value="view" id="tkflld_options_view"  />
-                    <?php echo __('Hide View Questions Button', 'wp-docs'); ?>
+                    <?php echo __('Hide View Questions Button', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>  
@@ -156,7 +161,7 @@
              <li>
                 <label for="tkflld_options_continue">
                     <input <?php checked(array_key_exists('continue', $tkflld_options)); ?> type="checkbox" name="tkflld_options[continue]" value="continue" id="tkflld_options_continue"  />
-                    <?php echo __('Hide Continue Button', 'wp-docs'); ?>
+                    <?php echo __('Hide Continue Button', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>  
@@ -164,7 +169,7 @@
              <li>
                 <label for="tkflld_options_print">
                     <input <?php checked(array_key_exists('print', $tkflld_options)); ?> type="checkbox" name="tkflld_options[print]" value="print" id="tkflld_options_print"  />
-                    <?php echo __('Hide Print Certificate Button', 'wp-docs'); ?>
+                    <?php echo __('Hide Print Certificate Button', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>  
@@ -173,7 +178,7 @@
              <li>
                 <label for="tkflld_options_results">
                     <input <?php checked(array_key_exists('results', $tkflld_options)); ?> type="checkbox" name="tkflld_options[results]" value="results" id="tkflld_options_results"  />
-                    <?php echo __('Hide Results Heading/Text', 'wp-docs'); ?>
+                    <?php echo __('Hide Results Heading/Text', 'toolkit-for-learndash'); ?>
                 </label>
         
             </li>                                                

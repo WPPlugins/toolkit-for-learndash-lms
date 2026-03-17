@@ -1,35 +1,29 @@
 <?php
-
-
-	function sanitize_tkflld_data( $input ) {
-	
-			if(is_array($input)){
-			
-				$new_input = array();
-		
-				foreach ( $input as $key => $val ) {
-					$new_input[ $key ] = (is_array($val)?sanitize_tkflld_data($val):sanitize_text_field( $val ));
-				}
-				
-			}else{
-				$new_input = sanitize_text_field($input);
-			}
-	
-			if(!is_array($new_input)){
-	
-				if(stripos($new_input, '@') && is_email($new_input)){
-					$new_input = sanitize_email($new_input);
-				}
-	
-				if(stripos($new_input, 'http') || wp_http_validate_url($new_input)){
-					$new_input = sanitize_url($new_input);
-				}
-	
-			}
 	
 			
-			return $new_input;
-		}	
+	function sanitize_tkflld_data($input) {
+		if (is_array($input)) {
+			$new_input = [];
+			foreach ($input as $key => $val) {
+				$new_input[$key] = is_array($val) ? sanitize_tkflld_data($val) : sanitize_text_field($val);
+			}
+		} else {
+			$new_input = sanitize_text_field($input);
+		}
+	
+		if (!is_array($new_input) && is_string($new_input)) {
+			if (strpos($new_input, '@') !== false && is_email($new_input)) {
+				$new_input = sanitize_email($new_input);
+			}
+	
+			if ((strpos($new_input, 'http') !== false || wp_http_validate_url($new_input)) && filter_var($new_input, FILTER_VALIDATE_URL)) {
+				$new_input = esc_url_raw($new_input);
+			}
+		}
+		return $new_input;
+	}
+
+	
 	
 	function tkflld_admin_enqueue_script()
 	{
@@ -258,28 +252,25 @@
 	
 	function tkflld_init_session() {
 		if(!session_id()) {
-			session_start();
+			@session_start();
 		}
 	}
 	
 	if(!function_exists('tkflld_plugin_links')){
-		function tkflld_plugin_links($links) { 
+		function tkflld_plugin_links( $links ) {
 			global $tkflld_premium_link, $tkflld_pro;
-			
-			$settings_link = '<a href="admin.php?page=tkflld">'.__('Settings', 'toolkit-for-learndash').'</a>';
-			
-			if($tkflld_pro){
-				array_unshift($links, $settings_link); 
-			}else{
-				 
-				$tkflld_premium_link = '<a href="'.esc_url($tkflld_premium_link).'" title="'.__('Go Premium', 'toolkit-for-learndash').'" target="_blank">'.__('Go Premium', 'toolkit-for-learndash').'</a>'; 
-				array_unshift($links, $settings_link, $tkflld_premium_link); 
-			
+		
+			$settings_link = '<a href="' . esc_url(admin_url('admin.php?page=tkflld')) . '">' . __('Settings','toolkit-for-learndash') . '</a>';
+		
+			if ( $tkflld_pro ) {
+				array_unshift($links, $settings_link);
+			} else {
+				$premium_link = '<a href="' . esc_url($tkflld_premium_link) . '" target="_blank">' . __('Go Premium','toolkit-for-learndash') . '</a>';
+				array_unshift($links, $settings_link, $premium_link);
 			}
-			
-			
-			return $links; 
+			return $links;
 		}
+		
 	}
 	add_action('wp_head', function(){
 		
@@ -439,9 +430,10 @@
 
 					<div class="col-md-12 img_col px-5 text-center mb-5">
 
-						<a target="_blank" href="<?php echo $selected_sking_url; ?>" class="preview" title="<?php echo $file_name_selected; ?>">
-						<img src="<?php echo $selected_sking_url; ?>" class="rounded" alt="<?php echo $file_name_selected; ?>" />
+                        <a href="<?php echo esc_url($selected_sking_url); ?>" title="<?php echo esc_attr($file_name_selected); ?>" class="preview" target="_blank">
+                        <img src="<?php echo esc_url($selected_sking_url); ?>" alt="<?php echo esc_attr($file_name_selected); ?>" />
                         </a>
+
 					
 					</div>
 				

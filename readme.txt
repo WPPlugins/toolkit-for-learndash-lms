@@ -4,8 +4,8 @@ Tags: Toolkit for Learndash LMS
 License: GPL2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 3.5
-Tested up to: 6.6
-Stable tag: 1.1.0
+Tested up to: 6.9
+Stable tag: 1.1.1
 Requires PHP: 7.0
 An essential toolkit for Learndash LMS plugin with multitier content management options.
 
