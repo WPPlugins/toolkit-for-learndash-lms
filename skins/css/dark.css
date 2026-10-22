@@ -1,0 +1,66 @@
+/* Dark skin - driven by the colour editor variables */
+.wpProQuiz_content {
+	font-family: var(--tkflld-font, inherit);
+	font-size: calc(1rem * var(--tkflld-font-scale, 1));
+	line-height: 1.6;
+	color: #e5e7eb;
+}
+.wpProQuiz_content .wpProQuiz_text,
+.wpProQuiz_content .wpProQuiz_quiz,
+.wpProQuiz_content .wpProQuiz_results {
+	background: #111827;
+	color: #e5e7eb;
+	border: 1px solid #374151;
+	border-radius: var(--tkflld-radius, 10px);
+	padding: 20px;
+}
+.wpProQuiz_content .wpProQuiz_question_text { font-weight: 600; margin-bottom: 14px; color: #f9fafb; }
+.wpProQuiz_content .wpProQuiz_questionList { list-style: none; margin: 0; padding: 0; }
+.wpProQuiz_content .wpProQuiz_questionListItem {
+	margin: 0 0 10px;
+	border: 1px solid #374151;
+	border-radius: var(--tkflld-radius, 10px);
+	background: #1f2937;
+}
+.wpProQuiz_content .wpProQuiz_questionListItem label { display: block; padding: 12px 14px; color: #e5e7eb; }
+.wpProQuiz_content .wpProQuiz_questionListItem:hover,
+.wpProQuiz_content .wpProQuiz_questionListItem:focus-within { border-color: var(--tkflld-primary, #2563eb); }
+.wpProQuiz_content input[type="text"],
+.wpProQuiz_content textarea {
+	background: #0b1220;
+	color: #f9fafb;
+	border: 1px solid #4b5563;
+	border-radius: calc(var(--tkflld-radius, 10px) * 0.6);
+	padding: 8px 12px;
+	max-width: 100%;
+}
+.wpProQuiz_content .wpProQuiz_button {
+	background: var(--tkflld-primary, #2563eb);
+	color: #fff;
+	border: 0;
+	border-radius: 999px;
+	padding: 10px 22px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.wpProQuiz_content .wpProQuiz_button:hover { filter: brightness(1.15); }
+.wpProQuiz_content .wpProQuiz_correct,
+.wpProQuiz_content .wpProQuiz_answerCorrect {
+	background: color-mix(in srgb, var(--tkflld-accent, #16a34a) 28%, #111827);
+	border-left: 4px solid var(--tkflld-accent, #16a34a);
+	color: #f0fdf4;
+}
+.wpProQuiz_content .wpProQuiz_incorrect,
+.wpProQuiz_content .wpProQuiz_answerIncorrect {
+	background: color-mix(in srgb, var(--tkflld-danger, #dc2626) 28%, #111827);
+	border-left: 4px solid var(--tkflld-danger, #dc2626);
+	color: #fef2f2;
+}
+.wpProQuiz_content .wpProQuiz_clozeCorrect { color: #86efac; font-weight: 600; }
+.wpProQuiz_content .wpProQuiz_header { color: #f9fafb; }
+@media (max-width: 600px) {
+	.wpProQuiz_content .wpProQuiz_text,
+	.wpProQuiz_content .wpProQuiz_quiz,
+	.wpProQuiz_content .wpProQuiz_results { padding: 14px; }
+	.wpProQuiz_content .wpProQuiz_button { width: 100%; margin-bottom: 8px; }
+}

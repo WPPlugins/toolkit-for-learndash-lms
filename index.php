@@ -1,57 +1,55 @@
-<?php if ( ! defined( 'ABSPATH' ) ) { exit; }
-/*
-Plugin Name: Toolkit for Learndash LMS
-Plugin URI: http://androidbubble.com/blog/wordpress/plugins/toolkit-for-learndash
-Description: An essential toolkit for Learndash LMS plugin with multitier content management options.
-Author: Fahad Mahmood
-Version: 1.1.1
-Text Domain: toolkit-for-learndash
-Domain Path: /languages
-Author URI: https://profiles.wordpress.org/fahadmahmood/
-License: GPL2
-*/
+<?php
+/**
+ * Plugin Name:       Toolkit for LearnDash LMS
+ * Plugin URI:        https://wordpress.org/plugins/toolkit-for-learndash-lms/
+ * Description:       Quiz themes with a colour editor, quick-start wizard, secure case-preserving answers, quiz analytics with CSV export, Elementor widget and block for learner results, and a Pro module system (certificates and more).
+ * Version:           2.2.0
+ * Requires at least: 5.8
+ * Tested up to:      7.1
+ * Requires PHP:      7.4
+ * Author:            Fahad Mahmood
+ * Author URI:        https://profiles.wordpress.org/fahadmahmood/
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       toolkit-for-learndash-lms
+ * Domain Path:       /languages
+ *
+ * @package Toolkit_For_LearnDash_LMS
+ */
 
-global $tkflld_data, $tkflld_pro, $tkflld_premium_link, $tkflld_dir, $tkflld_url, $tkflld_options, $wp_docs_tabs, $tkflld_sfwd_lms, $tkflld_learn_dash_update_flag;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
-// Core paths
-$tkflld_dir = plugin_dir_path( __FILE__ );
-$tkflld_url = plugin_dir_url( __FILE__ );
+define( 'TKFLLD_VERSION', '2.2.0' );
+define( 'TKFLLD_FILE', __FILE__ );
+define( 'TKFLLD_DIR', plugin_dir_path( __FILE__ ) );
+define( 'TKFLLD_URL', plugin_dir_url( __FILE__ ) );
+define( 'TKFLLD_TEXTDOMAIN', 'toolkit-for-learndash-lms' );
 
-// Plugin data (admin only)
+// Legacy globals, kept so third-party snippets written for 1.x keep working.
+global $tkflld_dir, $tkflld_url, $tkflld_options, $tkflld_pro, $tkflld_premium_link;
+$tkflld_dir          = TKFLLD_DIR;
+$tkflld_url          = TKFLLD_URL;
+$tkflld_premium_link = 'https://shop.androidbubbles.com/product/toolkit-for-learndash-pro';
+$tkflld_options      = (array) get_option( 'tkflld_options', array() );
+$tkflld_pro          = file_exists( TKFLLD_DIR . 'pro/tkflld-pro.php' );
+
+require_once TKFLLD_DIR . 'inc/functions.php';
+require_once TKFLLD_DIR . 'inc/frontend.php';
+require_once TKFLLD_DIR . 'inc/answers.php';
+require_once TKFLLD_DIR . 'inc/analytics.php';
+require_once TKFLLD_DIR . 'inc/learner-results.php';
+require_once TKFLLD_DIR . 'inc/elementor.php';
+require_once TKFLLD_DIR . 'inc/modules.php';
+
+if ( $tkflld_pro ) {
+	require_once TKFLLD_DIR . 'pro/tkflld-pro.php';
+}
+
 if ( is_admin() ) {
-    require_once ABSPATH . 'wp-admin/includes/plugin.php';
-    $tkflld_data = get_plugin_data( __FILE__ );
+	require_once TKFLLD_DIR . 'inc/admin.php';
 }
 
-// Options
-$tkflld_options = (array) get_option( 'tkflld_options', array() );
-$tkflld_learn_dash_update_flag = get_option( 'tkflld_learn_dash_update_flag', true );
-
-// Plugin dependency checks (proper way)
-include_once ABSPATH . 'wp-admin/includes/plugin.php';
-
-$tkflld_sfwd_lms = is_plugin_active( 'sfwd-lms/sfwd_lms.php' );
-$wp_docs_tabs    = is_plugin_active( 'wp-responsive-tabs/index.php' );
-
-// Premium link
-$tkflld_premium_link = esc_url( 'https://shop.androidbubbles.com/product/toolkit-for-learndash-pro' );
-
-// Pro file
-$tkflld_pro_file = trailingslashit( $tkflld_dir ) . 'pro/tkflld-pro.php';
-
-if ( file_exists( $tkflld_pro_file ) ) {
-    include_once $tkflld_pro_file;
-    $tkflld_pro = true;
-} else {
-    $tkflld_pro = false;
-}
-
-// Core functions
-include_once $tkflld_dir . 'inc/functions.php';
-
-// Admin hooks
-if ( is_admin() ) {
-    add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'tkflld_plugin_links' );
-}
-
-add_action( 'init', 'tkflld_init_session', 1 );
+register_activation_hook( __FILE__, 'tkflld_activate' );
+register_deactivation_hook( __FILE__, 'tkflld_deactivate' );

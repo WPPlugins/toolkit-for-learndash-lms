@@ -1,0 +1,71 @@
+/* Modern skin - driven by the colour editor variables */
+.wpProQuiz_content {
+	font-family: var(--tkflld-font, inherit);
+	font-size: calc(1rem * var(--tkflld-font-scale, 1));
+	line-height: 1.6;
+}
+.wpProQuiz_content .wpProQuiz_text,
+.wpProQuiz_content .wpProQuiz_quiz,
+.wpProQuiz_content .wpProQuiz_results {
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: var(--tkflld-radius, 10px);
+	padding: 20px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.wpProQuiz_content .wpProQuiz_question_text { font-weight: 600; margin-bottom: 14px; }
+.wpProQuiz_content .wpProQuiz_questionList { list-style: none; margin: 0; padding: 0; }
+.wpProQuiz_content .wpProQuiz_questionListItem {
+	margin: 0 0 10px;
+	border: 1px solid #e5e7eb;
+	border-radius: var(--tkflld-radius, 10px);
+	background: #f9fafb;
+	transition: border-color 0.15s, background 0.15s;
+}
+.wpProQuiz_content .wpProQuiz_questionListItem label { display: block; padding: 12px 14px; }
+.wpProQuiz_content .wpProQuiz_questionListItem:hover,
+.wpProQuiz_content .wpProQuiz_questionListItem:focus-within {
+	border-color: var(--tkflld-primary, #2563eb);
+	background: #fff;
+}
+.wpProQuiz_content input[type="text"],
+.wpProQuiz_content textarea {
+	border: 1px solid #d1d5db;
+	border-radius: calc(var(--tkflld-radius, 10px) * 0.6);
+	padding: 8px 12px;
+	max-width: 100%;
+}
+.wpProQuiz_content .wpProQuiz_button,
+.wpProQuiz_content input[type="button"].wpProQuiz_button {
+	background: var(--tkflld-primary, #2563eb);
+	color: #fff;
+	border: 0;
+	border-radius: 999px;
+	padding: 10px 22px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: filter 0.15s, transform 0.05s;
+}
+.wpProQuiz_content .wpProQuiz_button:hover { filter: brightness(1.08); }
+.wpProQuiz_content .wpProQuiz_button:active { transform: translateY(1px); }
+.wpProQuiz_content .wpProQuiz_correct,
+.wpProQuiz_content .wpProQuiz_answerCorrect {
+	background: color-mix(in srgb, var(--tkflld-accent, #16a34a) 14%, white);
+	border-left: 4px solid var(--tkflld-accent, #16a34a);
+	border-radius: calc(var(--tkflld-radius, 10px) * 0.6);
+}
+.wpProQuiz_content .wpProQuiz_incorrect,
+.wpProQuiz_content .wpProQuiz_answerIncorrect {
+	background: color-mix(in srgb, var(--tkflld-danger, #dc2626) 12%, white);
+	border-left: 4px solid var(--tkflld-danger, #dc2626);
+	border-radius: calc(var(--tkflld-radius, 10px) * 0.6);
+}
+.wpProQuiz_content .wpProQuiz_clozeCorrect { color: var(--tkflld-accent, #16a34a); font-weight: 600; }
+.wpProQuiz_content .wpProQuiz_header { color: var(--tkflld-primary, #2563eb); }
+.wpProQuiz_content .wpProQuiz_time_limit .wpProQuiz_progress { background: var(--tkflld-primary, #2563eb); }
+@media (max-width: 600px) {
+	.wpProQuiz_content .wpProQuiz_text,
+	.wpProQuiz_content .wpProQuiz_quiz,
+	.wpProQuiz_content .wpProQuiz_results { padding: 14px; }
+	.wpProQuiz_content .wpProQuiz_button { width: 100%; margin-bottom: 8px; }
+}
