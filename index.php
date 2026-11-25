@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Toolkit for LearnDash LMS
  * Plugin URI:        https://wordpress.org/plugins/toolkit-for-learndash-lms/
- * Description:       Quiz themes with a colour editor, quick-start wizard, secure case-preserving answers, quiz analytics with CSV export, Elementor widget and block for learner results, and a Pro module system (certificates and more).
- * Version:           2.2.0
+ * Description:       Quiz themes with a colour editor, quick-start wizard, secure case-preserving answers, quiz analytics with CSV export, an Elementor widget and block for learner results, and optional Pro modules.
+ * Version:           2.2.1
  * Requires at least: 5.8
  * Tested up to:      7.1
  * Requires PHP:      7.4
@@ -21,7 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TKFLLD_VERSION', '2.2.0' );
+define( 'TKFLLD_VERSION', '2.2.1' );
 define( 'TKFLLD_FILE', __FILE__ );
 define( 'TKFLLD_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TKFLLD_URL', plugin_dir_url( __FILE__ ) );

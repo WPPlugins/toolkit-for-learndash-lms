@@ -1,15 +1,15 @@
 === Toolkit for LearnDash LMS - Quiz Themes, Analytics & Answer Control ===
 Contributors: fahadmahmood, invoicepress
 Donate link: https://www.androidbubbles.com/contact
-Tags: learndash, quiz, lms, analytics, elearning
+Tags: learndash, quiz, lms, analytics, elementor
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Modern quiz themes, quick-start wizard, analytics with CSV export, Elementor widget and Gutenberg block, progress bar and friendly results for LearnDash.
+Quiz themes, analytics with CSV export, progress bar and learner results for LearnDash, plus an Elementor widget and Gutenberg block.
 
 == Description ==
 
@@ -107,6 +107,12 @@ Add a CSS file at `skins/css/my-theme.css` and register it: `add_filter( 'tkflld
 
 == Changelog ==
 
+= 2.2.1 =
+* Improved: readme short description shortened to under 150 characters.
+* Improved: tags updated to five relevant tags.
+* Improved: plugin header description reworded.
+* Version bump and readme metadata refresh.
+
 = 2.2.0 =
 * New: Pro module system. Drop a module into `pro/modules/<name>/` and it appears on the Pro tab with an on/off switch.
 * New (Pro): Certificates module with unique IDs, verification page, learner certificate list, emails, expiry reminders, revoke / reissue, bulk issue, LinkedIn link, CSV and webhook.
@@ -152,6 +158,9 @@ Add a CSS file at `skins/css/my-theme.css` and register it: `add_filter( 'tkflld
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.1 =
+Metadata and wording update with a clearer description and tags. No functional changes; safe to update.
 
 = 2.2.0 =
 New: Pro module system with a Certificates module (unique IDs, verification page, expiry reminders). The free plugin gains a Pro tab.
