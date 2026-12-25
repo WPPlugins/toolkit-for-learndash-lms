@@ -3,13 +3,13 @@ Contributors: fahadmahmood, invoicepress
 Donate link: https://www.androidbubbles.com/contact
 Tags: learndash, quiz, lms, analytics, elementor
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 2.2.1
+Tested up to: 7.2
+Stable tag: 2.2.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Quiz themes, analytics with CSV export, progress bar and learner results for LearnDash, plus an Elementor widget and Gutenberg block.
+Quiz themes, a colour editor, progress bar, quiz analytics with CSV export, and a learner results block and Elementor widget for LearnDash.
 
 == Description ==
 
@@ -107,6 +107,12 @@ Add a CSS file at `skins/css/my-theme.css` and register it: `add_filter( 'tkflld
 
 == Changelog ==
 
+= 2.2.2 =
+* Improved: readme short description reworded and kept under 150 characters.
+* Improved: plugin header description aligned with the readme wording.
+* Changed: readme "Tested up to" updated to WordPress 7.2.
+* Version bump to 2.2.2 and readme metadata refresh.
+
 = 2.2.1 =
 * Improved: readme short description shortened to under 150 characters.
 * Improved: tags updated to five relevant tags.
@@ -158,6 +164,9 @@ Add a CSS file at `skins/css/my-theme.css` and register it: `add_filter( 'tkflld
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.2 =
+Metadata and wording update with a clearer description. The readme now lists WordPress 7.2 as tested. No functional changes; safe to update.
 
 = 2.2.1 =
 Metadata and wording update with a clearer description and tags. No functional changes; safe to update.
